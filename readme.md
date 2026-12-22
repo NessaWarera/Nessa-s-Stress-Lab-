@@ -304,4 +304,4 @@ No additional installation is required.
 
 StressLab demonstrates the practical application of experimental stress analysis principles through a browser-based engineering tool. By integrating stress transformation, Mohr's Circle and strain rosette calculations with graphical representations, the application provides a straightforward way to analyse and interpret two-dimensional stress and strain states.
 
-**Course:** EMT 5203 – Experimental Stress Analysis
+
