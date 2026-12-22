@@ -1,8 +1,8 @@
-# Nessa's Stress Lab – Stress and Strain Analysis Laboratory
+# Stress Lab – Stress and Strain Analysis Laboratory
 
 ## 1. Project Overview
 
-Nessa's Stress Lab is a web-based engineering application developed for **EMT 5203 – Experimental Stress Analysis**.
+Stress Lab is a web-based engineering application developed for **EMT 5203 – Experimental Stress Analysis**.
 
 The application performs two-dimensional stress analysis and strain rosette analysis. It allows users to enter stress or strain measurements, calculate important mechanical properties and view graphical representations of the results.
 
