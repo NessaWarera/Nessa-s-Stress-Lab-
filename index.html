@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1422">
+    <title>StressLab | Experimental Stress Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">σ</div>
+            <div>
+                <h1>Nessa'sStressLab</h1>
+                <p>Experimental Stress Analysis</p>
+            </div>
+        </div>
+        <div class="header-info">
+            <span>VANESSA WARERA</span>
+            <span>E022-01-1277/2022</span>
+        </div>
+    </header>
+
+    <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-btn active" data-section="stress">2D Stress Analysis</button>
+        <button class="nav-btn" data-section="strain">Strain Rosette Analysis</button>
+        <button class="nav-btn" data-section="about">About</button>
+    </nav>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">ENGINEERING ANALYSIS TOOL</p>
+                <h2>STRESS AND STRAIN ANALYSIS LAB</h2>
+                <p>
+                    Calculate principal stresses, principal strains and shear stresses.
+                    Explore stress transformation through interactive engineering diagrams.
+                </p>
+            </div>
+            <div class="welcome-mark" aria-hidden="true">σ&nbsp; ε</div>
+        </section>
+
+        <section id="stress" class="page-section active">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">ANALYSIS MODULE 01</p>
+                    <h2>2D Stress Analysis</h2>
+                    <p>Determine stresses on an inclined plane.</p>
+                </div>
+                <span class="section-tag">Stress Transformation</span>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">01</div>
+                    <div>
+                        <h3>Stress Input Parameters</h3>
+                        <p class="description">Enter the stress components and the required plane angle.</p>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="sigmaX">Normal stress σx (MPa)</label>
+                        <input type="number" id="sigmaX" value="80" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="sigmaY">Normal stress σy (MPa)</label>
+                        <input type="number" id="sigmaY" value="40" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="tauXY">Shear stress τxy (MPa)</label>
+                        <input type="number" id="tauXY" value="30" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="planeAngle">Plane angle θ (degrees)</label>
+                        <input type="number" id="planeAngle" value="30" step="any">
+                    </div>
+                </div>
+
+                <p class="hint">
+                    Sign convention: tensile normal stress is positive. Positive shear follows
+                    the standard mechanics of materials convention. Angles are measured
+                    counterclockwise from the positive x-axis.
+                </p>
+                <div class="button-row">
+                    <button class="primary-btn" id="stressCalculate">Calculate Stress</button>
+                    <button class="secondary-btn" id="stressReset">Reset</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">02</div>
+                    <div>
+                        <h3>Stress Analysis Results</h3>
+                        <p class="description">Calculated stress values and principal directions.</p>
+                    </div>
+                </div>
+                <div class="results-grid">
+                    <div class="result-box"><span>Maximum Principal Stress</span><strong id="sigma1">-- MPa</strong></div>
+                    <div class="result-box"><span>Minimum Principal Stress</span><strong id="sigma2">-- MPa</strong></div>
+                    <div class="result-box"><span>Maximum In-plane Shear Stress</span><strong id="maxShear">-- MPa</strong></div>
+                    <div class="result-box"><span>First Principal Direction</span><strong id="principalAngle">-- °</strong></div>
+                    <div class="result-box"><span>Second Principal Direction</span><strong id="secondPrincipalAngle">-- °</strong></div>
+                    <div class="result-box"><span>Normal Stress on Selected Plane</span><strong id="normalStress">-- MPa</strong></div>
+                    <div class="result-box"><span>Shear Stress on Selected Plane</span><strong id="shearStress">-- MPa</strong></div>
+                </div>
+            </div>
+
+            <div class="stress-chart-grid">
+                <div class="card chart-card">
+                    <div class="card-heading">
+                        <div class="card-number">03</div>
+                        <div>
+                            <h3>Mohr's Circle</h3>
+                            <p class="description">Graphical representation of stress transformation.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mohrCanvas"></canvas>
+                        <p id="mohrPlaceholder" class="chart-placeholder">Mohr's circle will appear here after calculation.</p>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-heading">
+                        <div class="card-number">04</div>
+                        <div>
+                            <h3>Rotated Stress Element</h3>
+                            <p class="description">Stress element at the selected angle.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="elementCanvas"></canvas>
+                        <p id="elementPlaceholder" class="chart-placeholder">Rotated stress element will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strain" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">ANALYSIS MODULE 02</p>
+                    <h2>Strain Rosette Analysis</h2>
+                    <p>Determine strain components and principal stresses.</p>
+                </div>
+                <span class="section-tag">Strain Transformation</span>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">01</div>
+                    <div>
+                        <h3>Rosette Configuration</h3>
+                        <p class="description">Choose the arrangement used to measure strain.</p>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="rosetteType">Select strain rosette type</label>
+                    <select id="rosetteType">
+                        <option value="rectangular">Rectangular Rosette (0°, 45°, 90°)</option>
+                        <option value="delta">Delta Rosette (0°, 60°, 120°)</option>
+                    </select>
+                </div>
+                <div class="rosette-display">
+                    <div class="rosette-visual">
+                        <div class="rosette-line line-a"></div>
+                        <div class="rosette-line line-b"></div>
+                        <div class="rosette-line line-c"></div>
+                        <div class="rosette-center"></div>
+                    </div>
+                    <p id="rosetteDescription">Rectangular rosette: 0°, 45° and 90°.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">02</div>
+                    <div>
+                        <h3>Measured Strains</h3>
+                        <p class="description">Enter the three measured strain readings.</p>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="strainA">Strain εa (με)</label>
+                        <input type="number" id="strainA" value="500" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="strainB">Strain εb (με)</label>
+                        <input type="number" id="strainB" value="300" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="strainC">Strain εc (με)</label>
+                        <input type="number" id="strainC" value="100" step="any">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">03</div>
+                    <div>
+                        <h3>Material Properties</h3>
+                        <p class="description">Define the elastic properties of the material.</p>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="youngModulus">Young's Modulus E (GPa)</label>
+                        <input type="number" id="youngModulus" value="200" min="0.001" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label for="poissonRatio">Poisson's Ratio ν</label>
+                        <input type="number" id="poissonRatio" value="0.3" min="0" max="0.499" step="any">
+                    </div>
+                </div>
+                <p class="hint">Assume an isotropic, homogeneous, linearly elastic material under plane stress conditions.</p>
+                <div class="button-row">
+                    <button class="primary-btn" id="strainCalculate">Calculate Strain</button>
+                    <button class="secondary-btn" id="strainReset">Reset</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">04</div>
+                    <div>
+                        <h3>Strain Analysis Results</h3>
+                        <p class="description">Calculated strain components and corresponding principal stresses.</p>
+                    </div>
+                </div>
+                <div class="results-grid">
+                    <div class="result-box"><span>Normal Strain εx</span><strong id="epsilonX">-- με</strong></div>
+                    <div class="result-box"><span>Normal Strain εy</span><strong id="epsilonY">-- με</strong></div>
+                    <div class="result-box"><span>Engineering Shear Strain γxy</span><strong id="gammaXY">-- με</strong></div>
+                    <div class="result-box"><span>Maximum Principal Strain</span><strong id="epsilon1">-- με</strong></div>
+                    <div class="result-box"><span>Minimum Principal Strain</span><strong id="epsilon2">-- με</strong></div>
+                    <div class="result-box"><span>Principal Strain Direction</span><strong id="strainAngle">-- °</strong></div>
+                    <div class="result-box"><span>Maximum Principal Stress</span><strong id="strainSigma1">-- MPa</strong></div>
+                    <div class="result-box"><span>Minimum Principal Stress</span><strong id="strainSigma2">-- MPa</strong></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="card-number">05</div>
+                    <div>
+                        <h3>Strain Visualization</h3>
+                        <p class="description">Graphical representation of the strain state.</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="strainCanvas"></canvas>
+                    <p id="strainPlaceholder" class="chart-placeholder">Strain visualization will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section thank-you-section">
+            <div class="thank-you-card">
+                <p class="thank-you-eyebrow">STRESSLAB · EMT 5203</p>
+                <div class="thank-you-symbol" aria-hidden="true">✓</div>
+                <h2>THANK YOU FOR USING OUR SERVICES!</h2>
+                <p>We appreciate you choosing StressLab for your stress and strain analysis.
+                   We hope your experience has been clear, useful and insightful.</p>
+                <p class="thank-you-note">Wishing you success in your engineering work.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
