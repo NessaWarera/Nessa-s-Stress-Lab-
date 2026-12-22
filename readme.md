@@ -1,8 +1,8 @@
-# Nessa'sStressLab – Stress and Strain Analysis Laboratory
+# Nessa's Stress Lab – Stress and Strain Analysis Laboratory
 
 ## 1. About the Project
 
-Nessa'sStressLab is a web-based engineering tool developed to make stress and strain analysis easier to perform and understand. It allows users to enter experimental or given values, obtain calculated results, and view graphical representations of the behaviour of a stressed material.
+Nessa's Stress Lab is a web-based engineering tool developed to make stress and strain analysis easier to perform and understand. It allows users to enter experimental or given values, obtain calculated results, and view graphical representations of the behaviour of a stressed material.
 
 The application was developed as part of **EMT 5203 – Experimental Stress Analysis**. It combines engineering calculations with interactive visualisations to help users understand how stresses and strains act within a material.
 
